@@ -1,0 +1,22 @@
+libObj.so ac07a5dfb140381bf95813a76794d83437726231a740928e590be8d4ea5dfdbd
+Internal sequence 0x6003 (separate from the UI receiver's 0x6005 route):
+  firmware 0xeeaf19: [ObjSystemSound][SeqStartSysSndProcess]CheckParameter(): PARAMID_SOUNDID:%d
+  incoming 0x1000 -> sequence+0x6c: SOUNDID (U32 value)
+  firmware 0xeeaf65: [ObjSystemSound][SeqStartSysSndProcess]CheckParameter(): PARAMID_LOOP_NUM:%d
+  incoming 0x1001 -> sequence+0x70: LOOP_NUM (U32 value)
+  firmware 0xeeafb2: [ObjSystemSound][SeqStartSysSndProcess]CheckParameter(): PARAMID_LOOP_INTERVAL:%d
+  incoming 0x1002 -> sequence+0x74: LOOP_INTERVAL (U32 value)
+The request decoder reads three U32 values and bounds SOUNDID to 0..66.
+Before the filename gate, a valid SOUNDID with block 0 available also calls its vtable slot +0x24 with controller key 0x1002 and the row. This is a separate receiver from the message's 0x1002 loop interval. This call's effects were not measured.
+  firmware 0xef41da: [ObjSystemSound][InfraAdfAcsr]###### OsalSndMsg SYS_REQUEST(START): reserve:0x%x, kind:0x%x, loop:0x%x, seqId:0x%x
+Already-bound path: catalog lookup(row,0), then lookup(row,1) on miss. A nonzero returned kind is saved in sequence+0x94 and selects state 4.
+Zero-interval START uses that service-selected kind at packet+0xa and the requested loop count at +0xc. The checked send length is 16 bytes.
+No caller-supplied sample, buffer handle or source-lifetime token in these three decoded parameters or this START path. Other messages and unexamined paths are outside this result.
+UI route after retagging to 0x6005: SequenceAdfSetTable then SequenceAdfRequestSound.
+  firmware 0xeec8f2: [ObjSystemSound][SeqAdfSetTable]MySendEvent(): SequenceAdfRequestSound
+  firmware 0xeedf74: [ObjSystemSound][SeqAdfRequestSound]CheckParameter(): SOUNDID:%d, LOOP_NUM:%d, LOOP_INTERVAL:%d KINDID:%d
+In 0x6005 a parsed request enters its own state machine. An already-bound row reaches state 4 via the two catalog lookups; neither 0x6003's filename gate nor its mode query is on this path.
+On miss this sequence seeks capacity and may enter registration; the checked registration limb calls the catalog reader for the row before binding the granted handle. No private source is supplied.
+State 4, with the service recipient from controller key 0x1010 available, builds 0x3410/0x6006 and calls its event method. U32 fields 0x1000..0x1002 are copied from the sequence; field 0x1006 is a U8 kind selected by the service, distinct from controller parameter 0x1006.
+The 0x6006 receiver decodes the U8 kind. Its zero-interval branch passes that kind and loop count to the same 16-byte START sender. No direct transition to internal 0x6003 is needed on this route.
+Conditional path only. No existing 0x12-to-Ciallo binding, delivery, valid grant, or successful START is demonstrated. Static ILCE-7C 2.00 inspection only; no sample reads, sounds or camera access.

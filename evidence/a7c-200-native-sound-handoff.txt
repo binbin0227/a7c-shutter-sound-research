@@ -1,0 +1,13 @@
+dispatch boundary app=0xe msg=0x3410/0x1120 params=0x1000:0xd,0x1001:0,0x1002:0 stopped before IssueCommandAsync
+hot factory catalog: SET_TABLE=0x0 kind=10 receiver-holds-private=1; owner-state=1; lookup 67 slots x 2 modes: private matches=0; slot 11 native requests=0; Ciallo device-starts=0
+subsequent factory app=14 kind=9 native START=1 device-starts=1 sample=stock, 2752 bytes
+dispatch boundary app=0xe msg=0x3410/0x1120 params=0x1000:0xd,0x1001:0,0x1002:0 stopped before IssueCommandAsync
+hot factory catalog: SET_TABLE=0xe002 kind=10 receiver-holds-private=0; owner-state=1; lookup 67 slots x 2 modes: private matches=0; slot 11 native requests=0; Ciallo device-starts=0
+subsequent factory app=14 kind=9 native START=1 device-starts=1 sample=stock, 2752 bytes
+dispatch boundary app=0xe msg=0x3410/0x1120 params=0x1000:0xd,0x1001:0,0x1002:0 stopped before IssueCommandAsync
+prelisted control: SET_TABLE=0x0 local resource state after reply=3; producer grant+close; PARAM-result=0x0; native START kind=10; device-starts=1 player=0
+device sample bytes=23808 sha256=cc815bef79881ef7750fe52968fd5071db38e94d2d84579e64e00d20ca28dbd2
+subsequent factory app=14 kind=9 native START=1 device-starts=1 sample=stock, 2752 bytes
+dispatch boundary app=0xe msg=0x3410/0x1120 params=0x1000:0xd,0x1001:0,0x1002:0 stopped before IssueCommandAsync
+prelisted control: SET_TABLE=0xe002 local resource state after reply=0; producer grant+close; PARAM-result=0x0; native START kind=10; device-starts=0 player=2
+subsequent factory app=14 kind=9 native START=1 device-starts=0 sample=no device range

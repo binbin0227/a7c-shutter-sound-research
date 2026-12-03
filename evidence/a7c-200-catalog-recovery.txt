@@ -1,0 +1,15 @@
+trial ELF sha256=3e33e2f44b9cc33a0c81ae60b2eea463ff8ffb548dd4dc37ab10b8c37b2d1267; embedded Ciallo sha256=cc815bef79881ef7750fe52968fd5071db38e94d2d84579e64e00d20ca28dbd2 bytes=23808
+one complete copy, file offsets [0x974,0x6674), .rodata, PT_LOAD flags R--
+firmware.tar sha256=5913184ad51f38b82a06bbc3712c73bc0433c14822edb010c57bb4a05e78a289
+packaged mount /usr /dev/nflasha15 raw
+packaged mount /tmp /dev/nflasha10 vfat
+packaged mount /setting /dev/nflasha2 vfat
+packaged mount /log /dev/nflasha11 vfat
+mount.conf has no /usr/share row, no entry at or below /usr/share/avsystemsound and no /tmp_bt row
+mount.conf: 0 device rows for /mnt, 0 for descendants including /mnt/beeplist.txt
+packaged root nflasha7: /mnt is an empty directory; no /mnt/beeplist.txt. Runtime backing, permissions and persistence are unknown.
+beeplist.txt sha256=c43866bb9565d201187c1a21881240b6681d928527f799f2b63bd66609ef8cf7 base=/usr/share/avsystemsound/
+catalog rows=67 APP/None=26; named rows=39 refer to 35 distinct files, all present
+regular sample files in packaged sound directory=36; literal file None=0; files containing the complete Ciallo sample=0
+files absent from catalog filename fields: Dslr_Emnt_Shutter_Ka.bin
+The package is a baseline. Live writes, source delivery, reload after power loss and photo storage were not exercised.

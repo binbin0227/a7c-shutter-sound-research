@@ -1,0 +1,10 @@
+viewUnified2.so 1e524d4e97e6f0a1fc45e45dbbabec2f5d1a84d59d27e2d22e76f5fad73e2abe
+libObj.so ac07a5dfb140381bf95813a76794d83437726231a740928e590be8d4ea5dfdbd
+ViewStlrec timer call 0x289820 -> (14,0,0). Keys 0x100/101/102 use PrmNumber.
+Constructor 0x18b430: ParamBase type 1, one input word stored by value at +0x10.
+Model 5/action 2: viewManagerIf receives the ParamList; the event stores the same list at +0xc.
+The normal dispatch submits the event to EventManager::push. Last-reference Event destructor
+destroys and deletes its non-null list. The timer supplied no sample bytes, filename or lease.
+ModelBeep: lookup by type 1, load word at +0x10, convert application ID to catalog row.
+0x3410/0x1120 uses unsigned-word fields for row, repeat and interval. No private source accepted.
+Two hash-pinned ELFs inspected statically. No firmware execution, sample file access or camera I/O.

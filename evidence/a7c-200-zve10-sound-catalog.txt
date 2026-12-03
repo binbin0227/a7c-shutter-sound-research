@@ -1,0 +1,8 @@
+ZVE10-Plugin src/zvp_sound.c git blob 8c5f4b5925853f52a23d3d034c3136decf04560f
+ILCE-7C 2.00 beeplist.txt sha256 c43866bb9565d201187c1a21881240b6681d928527f799f2b63bd66609ef8cf7
+A7C factory catalog rows: 67
+A7C rows with memory type APP and literal filename None: 26
+Distinct candidate catalog IDs in ZV source: 21
+ZV candidates present by BeepID_Number in A7C catalog: 21
+ZV candidates with A7C APP / None: 21
+Static catalog comparison only. Live allocation, ownership and playback were not observed.

@@ -1,0 +1,14 @@
+stock reference after attach window: 24 records, SHA-256=2065f5ac73cf23f4ed2decf553461906db0eb766d5227990363d954919cccf0c
+desktop host c31158839f3b5533f1a3ae1dbd8edb58b500f18b054c90510f81ee828b57481d mode and audio service provider absent
+old worker DT_NEEDED=libpthread.so.0,libc.so.6,a7c-host-ciallo.so; integrated UI DT_NEEDED=libdl.so.2,libc.so.6
+im.elf directly needs libpthread.so.0; full embedded Ciallo sample SHA-256=cc815bef79881ef7750fe52968fd5071db38e94d2d84579e64e00d20ca28dbd2
+a7c-look-ui-ciallo-mailbox.so 55240 d8339a6c569c4afec178845cedbdd169a0d38d988b6a0182af9e99d06629c48f
+frames=15 ticks=15 log opens=1 log writes=3 LUT submissions=1 log states=[6, 5, 6] slots=[15]
+normal: UI loads=1 DSO opens after main=['/tmp_bt/a7c-look-ui2.so']; duplicate attach rejected; pthread_create=1 clone=success; listeners=1 S2=6 refs=[2, 3, 4] phase=LISTENING; stock before/after=[6, 8, 10]/[6, 8, 10]; audio starts=0
+old worker DT_NEEDED=libpthread.so.0,libc.so.6,a7c-host-ciallo.so; integrated UI DT_NEEDED=libdl.so.2,libc.so.6
+im.elf directly needs libpthread.so.0; full embedded Ciallo sample SHA-256=cc815bef79881ef7750fe52968fd5071db38e94d2d84579e64e00d20ca28dbd2
+a7c-look-ui-ciallo-first.so 49836 3e33e2f44b9cc33a0c81ae60b2eea463ff8ffb548dd4dc37ab10b8c37b2d1267
+frames=15 ticks=0 log opens=0 log writes=0 LUT submissions=0 log states=[] slots=[]
+normal: UI loads=1 DSO opens after main=['/tmp_bt/a7c-look-ui2.so']; duplicate attach rejected; pthread_create=1 clone=success; listeners=1 S2=6 refs=[2, 3, 4] phase=LISTENING; stock before/after=[6, 8, 10]/[6, 8, 10]; audio starts=0
+frames=15 ticks=0 log opens=0 log writes=0 LUT submissions=0 log states=[] slots=[]
+create-failure: UI loads=1 DSO opens after main=['/tmp_bt/a7c-look-ui2.so']; duplicate attach rejected; pthread_create=1 clone=EAGAIN; listeners=0 S2=0 refs=[2, 3, 2] phase=FAILED; stock before/after=[6, 8, 10]/[6, 8, 10]; audio starts=0

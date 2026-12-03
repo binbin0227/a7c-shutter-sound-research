@@ -1,0 +1,11 @@
+WAV sha256=2ece5fd418a689008dd94257ca48c76ddf4ef0fe33c2b0f3b3c76f5b792209a2 48000 Hz stereo PCM16 frames=46080 duration=0.960 s
+ARM ELF bytes=26452 sha256=4f48982d838bade9c8b57eeea05eddbc75dd28d01f68da304ed6751ac1cbb21b
+stock UI=up/down/up trace-sha256=e75dd1a8ccc4df00da278b30db394a612b8f91681388c7d5b0cf02166bfa49ca full presses=1 ARM requests=1 driver commands=1 MMIO starts=1
+2.00 reader coverage=23808 bytes; emulated grant=24576; unused sentinel tail=768 bytes
+MMIO range=[0x72000000,0x72005d00) length=23808 blocks=744
+encoded asset sha256=cc815bef79881ef7750fe52968fd5071db38e94d2d84579e64e00d20ca28dbd2
+ELF sample sha256=cc815bef79881ef7750fe52968fd5071db38e94d2d84579e64e00d20ca28dbd2
+driver range sha256=cc815bef79881ef7750fe52968fd5071db38e94d2d84579e64e00d20ca28dbd2
+reference decoding: 24000 Hz mono; voice frames=23040; zero pad=24; total=23064; nominal=0.961 s
+reference PCM16LE sha256=aedc50da4f4cdfc05ab281a452a553493c1766cead3a41b4c1031316fbc228e7 SNR=46.01 dB
+PC bridge supplies virtual file, allocation and device completion; no measured device clock or acoustic output.

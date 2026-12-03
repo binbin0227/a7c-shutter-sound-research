@@ -1,0 +1,12 @@
+Original A7C 2.00 app-to-row converter, manifest parser, filename check and complete file reader.
+The desktop joins these calls. The replacement manifest and byte streams exist only in memory.
+stock row, Ciallo present elsewhere: app=19 row=0x12 filename_check=6 sample_opens=0 reader_rc=not called bytes=0 sha256=- ciallo_match=0
+named row, missing file: app=19 row=0x12 filename_check=0 sample_opens=1 reader_rc=1 bytes=0 sha256=- ciallo_match=0
+named row, different bytes of the same length: app=19 row=0x12 filename_check=0 sample_opens=1 reader_rc=0 bytes=23808 sha256=f425da7ef27d7153f0bf7320f395b12402104c38ecab25e3c763ff836e7fbd60 ciallo_match=0
+named row, original Ciallo: app=19 row=0x12 filename_check=0 sample_opens=1 reader_rc=0 bytes=23808 sha256=cc815bef79881ef7750fe52968fd5071db38e94d2d84579e64e00d20ca28dbd2 ciallo_match=1
+Isolate each manifest change with the sample present under the selected base in the desktop file map.
+base directory change only: app=19 row=0x12 filename_check=6 sample_opens=0 reader_rc=not called bytes=0 sha256=- ciallo_match=0
+row filename change only: app=19 row=0x12 filename_check=0 sample_opens=1 reader_rc=0 bytes=23808 sha256=cc815bef79881ef7750fe52968fd5071db38e94d2d84579e64e00d20ca28dbd2 ciallo_match=1
+Filename and length alone do not identify the sample. Hash comparison is a desktop observation.
+Real libc stdio; host string helpers, locks, logs, file map, and destination mapping are fixtures.
+No active service rebind, audio allocation, registration, driver submission, shutter or power-cycle test.

@@ -1,0 +1,7 @@
+libObj.so ac07a5dfb140381bf95813a76794d83437726231a740928e590be8d4ea5dfdbd
+  firmware 0xeea669: [ObjSystemSound][SysSndData]Err: Not Read FileList
+Nonzero parser result: optional text diagnostic, stock error-table builder at 0x2a682c, then compact diagnostic 0x020101ff at 0x2a683c.
+If those calls return, both parser outcomes reach 0x2a6840.
+The common tail stores 1 in the initialized guard at +8. On a subsequent call with that guard set, 0x2a6782 skips parsing.
+onStarting ignores the initializer's return register and constructs message 0x3410/0x6001. A non-null recipient is passed this message via its virtual method.
+Scope: static control flow after a parser-reported failure. Missing-file error semantics, message delivery, log persistence, service readiness, cold boot and photo storage were not tested. No parser, service or playback was executed.

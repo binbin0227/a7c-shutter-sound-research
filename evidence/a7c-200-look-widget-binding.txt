@@ -1,0 +1,18 @@
+ACT_DriveMode: refresh slot +0x144; stock query selector=0xc, typed key=0x166; inherited bind receiver.
+ACT_SilentShutter: refresh slot +0x144; stock query selector=0x6b, typed key=0x290; inherited bind receiver.
+case=untouched parent=control selector=0xc gates=[2, 1] copies=[(1, 0)] remaining allocations=0
+case=confirmed-single parent=control selector=0xc gates=[2, 1] copies=[(1, 0)] remaining allocations=0
+case=silent-on parent=control selector=0x6b gates=[2, 1] copies=[(1, 2)] remaining allocations=0
+case=silent-off parent=control selector=0x6b gates=[2, 1] copies=[(1, 1)] remaining allocations=0
+case=timer parent=control selector=0xc gates=[2, 1] copies=[(1, 8)] remaining allocations=0
+case=absent parent=control selector=0xc gates=[2, 1] copies=[(0, 0)] remaining allocations=0
+case=wrong-type parent=control selector=0xc gates=[2, 1] copies=[(0, 0)] remaining allocations=0
+case=absent parent=control selector=0x6b gates=[2, 1] copies=[(0, 0)] remaining allocations=0
+case=wrong-type parent=control selector=0x6b gates=[2, 1] copies=[(0, 0)] remaining allocations=0
+case=confirmed-silent-single parent=ticker selector=0xc gates=[0] copies=[] remaining allocations=0
+case=confirmed-silent-single parent=ticker selector=0x6b gates=[0] copies=[] remaining allocations=0
+case=confirmed-silent-single parent=panel selector=0xc gates=[1] copies=[] remaining allocations=0
+case=confirmed-silent-single parent=panel selector=0x6b gates=[1] copies=[] remaining allocations=0
+case=confirmed-silent-single parent=label selector=0xc gates=[1] copies=[] remaining allocations=0
+case=confirmed-silent-single parent=label selector=0x6b gates=[1] copies=[] remaining allocations=0
+Actual Look parent types: 0/6 deliveries. Control receiver: integer 0 for both untouched and confirmed single.
