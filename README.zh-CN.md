@@ -1,10 +1,16 @@
 # Sony α7C 一代自定义快门音研究
 
-[English](README.md) · **简体中文**
+[English](README.md) · **简体中文** · [运行测试](#在电脑上复现按键测试) · [欢迎协作](#欢迎协作)
 
-能否让 Sony α7C 一代（ILCE-7C，固件 2.00）在静音单张拍摄时，第一次全按快门就从机身扬声器播放一次自定义短音？我们在电脑上验证了全按识别，也在受控的同版固件回放中核对了交给模拟设备的完整样本。研究最后停在机身的声音服务上。拍摄期间，仍缺少它接收、保留并选中同一份自定义音源的证据。
+本项目研究 Sony α7C 一代（ILCE-7C，固件 2.00）的自定义快门音。目标是在静音单张模式下，第一次全按快门时从机身扬声器播放一段短音。桌面测试验证了按键处理。另一次同版固件回放中，模拟音频设备收到了 Ciallo 全部 23,808 字节的编码样本，SHA-256 与源样本一致。
 
-**项目已封存，真机试验 0 次。** 这个公开版本提供可在电脑上直接运行的按键测试，以及同版固件的离线研究结论。仓库不提供机身安装包。原始语音、Sony 固件和 ARM 构建产物留在公开快照之外。[证据索引](evidence/README.zh-CN.md) · [研究结果和重启条件](docs/findings.md)
+研究暂停在拍摄期间的声音服务交接环节，目前所有结果均来自离线实验。可先读[研究结论与重启条件](docs/findings.zh-CN.md)，再按[证据索引](evidence/README.zh-CN.md)核对原始记录和哈希。
+
+## 欢迎协作
+
+**全按快门时，拍摄界面如何选中声音服务之前接收的同一份自定义音源？** 在 2.00 固件回放中，接收方保留了样本，但用两种方法查询出厂目录的 67 项，都没有选中它。欢迎熟悉 Sony BIONZ X、嵌入式音频或 α7C 固件的开发者一起核对这一步。
+
+一段同版调用记录或源码出处就可能推进研究。希望它能指出谁接收请求、调用返回后谁持有文件或缓冲区，以及拍摄界面最终选中了哪个资源。备用方案是启动时读取另一份清单，这条路线还需确认服务何时能看到文件，以及插件无法启动时如何恢复原选择值。提交线索时请注明固件构建号，区分实际观察与测试程序提供的值。欢迎通过 [Issues](https://github.com/binbin0227/a7c-shutter-sound-research/issues) 分享线索，或通过 [Pull requests](https://github.com/binbin0227/a7c-shutter-sound-research/pulls) 贡献使用合成样本的离线复现代码。
 
 ## 在电脑上复现按键测试
 
@@ -14,16 +20,21 @@
 python -B tools/test_a7c_200_full_press.py
 ```
 
-预期输出最后显示 `Ran 7 tests` 和 `OK`，耗时各机不同。其中一组枚举了半按下、半按松开、全按下、全按松开组成的全部 4,096 条六事件序列。启用时若已知快门处于松开状态，且队列仍有空间，每个新的全按会产生一次请求。启用时若按键状态未知或已经按住，需要先观察到一次有效松开。[测试用例](tools/test_a7c_200_full_press.py) · [全按识别](tools/a7c_200_full_press.py)
+通过时，末尾显示 `Ran 7 tests` 和 `OK`。启用时若快门已松开且队列仍有空间，每个新的全按会产生一次请求。若按键状态未知或已按住，观察器会等到一次有效松开。全按只证明快门按键被压下，曝光完成和照片存卡还需独立证据。[测试用例](tools/test_a7c_200_full_press.py) · [全按识别](tools/a7c_200_full_press.py)
 
-这套早期桌面模型有容量上限，队列已满时丢弃请求。它允许松开后再次全按，且接收端忙时仍可能有一条或多条请求等待处理，数量取决于配置容量。后来首测方案另行限制为每次加载最多响一次。全按表示机主压下快门，不能单凭这条输入判断曝光完成或照片已存卡。[桌面工作线程](tools/a7c_200_desktop_player.py)
+桌面工作线程使用有容量上限的队列。ARM 集成构建在已有待处理请求或播放进行时丢弃新的全按。后来的首测方案将播放限制为每次加载最多一次。[桌面工作线程](tools/a7c_200_desktop_player.py) · [ARM 按键观察器](button/resident.c)
 
-测试在内存中用整数生成 2,752 字节的短音。该样本只用于检查传递时的长度和身份。封存研究另用过 23,808 字节的 Ciallo 编码样本，这两个样本的长度、哈希和测试用途各自独立。[合成短音](tools/a7c_test_tone.py) · [样本校验](tools/a7c_200_desktop.py)
+## 公开验证结果
 
-## 另外两份可审查的 C 代码
+以下检查在干净检出中实际运行，环境为 Windows 11 x86-64、CPython 3.12.14、Zig 0.13.0。测试使用生成的数据，全程在电脑上完成。
 
-- **模式判定**只读取宿主提供的状态。桌面 C 测试覆盖 9 项，包括取值失败、模式切换和缺少提供者。宿主在真机上能否安全提供这些值是独立问题。[判定代码](native/mode.c) · [测试运行方法](native/README.zh-CN.md)
-- **驻留按键观察器**保留 ARM 实现。集成构建中，已有待处理请求或正在播放时会丢弃新的全按沿。可以在电脑上交叉编译为目标文件，用合成样本校验编译结果和字节内容。此步骤不运行机身代码。[源码和编译验证方法](button/README.zh-CN.md)
+| 检查 | 环境与运行方法 | 实际结果 |
+|---|---|---|
+| 快门按键处理 | Python 3.11 或以上，仅用标准库。运行上方命令。 | 7/7 组通过，包含由半按、全按两档按下及松开组成的全部 4,096 条六事件序列。 |
+| 静音单张模式 | C11 编译器。[Windows 和 Unix 编译命令](native/README.zh-CN.md) | 9/9 项通过，模式值和版本号由桌面宿主提供。 |
+| ARM 按键观察器 | Python 和 Zig **0.13.0**。[交叉编译检查](button/README.zh-CN.md) | 生成小端 ELF32 ARM 可重定位目标文件，其中恰有一份完整的 2,752 字节合成样本。 |
+
+23,808 字节的固件回放使用了公开仓库之外的输入。该实验的原始输出可供核对。[回放记录与样本哈希](evidence/a7c-200-ciallo.txt)
 
 ## 上游参考
 
@@ -35,4 +46,6 @@ python -B tools/test_a7c_200_full_press.py
 | a7c-look-picker | [`343c619`](https://github.com/harrisonzhenghanyu-web/a7c-look-picker/tree/343c6199e038d5127783c5ccd3e2f59714fd318c) | 参考同型号 UI 的运行环境。后期模块对照另固定在 [`2939bbc`](https://github.com/harrisonzhenghanyu-web/a7c-look-picker/tree/2939bbc2ef63a421952d7633959fbd9275291af8) |
 | bionz-x-research | [`4c855a4`](https://github.com/ivica00/bionz-x-research/tree/4c855a4330ab3b86da7a35988d92831e57c91373) | 参考 BIONZ X 平台的离线分析方法 |
 
-本仓库尚未为项目原创代码指定许可证。引用的三个项目各有自己的许可条款，见对应版本的 [ZVE10-Plugin LICENSE](https://github.com/nolan2628/ZVE10-Plugin/blob/b5ebe44b5b0c2fb500187f883eaa6e5e5bfea47e/LICENSE)、[Look Picker LICENSE](https://github.com/harrisonzhenghanyu-web/a7c-look-picker/blob/2939bbc2ef63a421952d7633959fbd9275291af8/LICENSE) 和 [bionz-x-research LICENSE](https://github.com/ivica00/bionz-x-research/blob/4c855a4330ab3b86da7a35988d92831e57c91373/LICENSE)。
+## 许可证
+
+项目原创的 Python、C 源码和测试采用 BSD 2-Clause 许可证。许可说明列出了覆盖的文件，以及三个上游项目各自适用的条款。[许可证正文](LICENSE) · [代码来源与上游许可（英文）](docs/licensing.md)
