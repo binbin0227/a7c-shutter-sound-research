@@ -49,6 +49,14 @@ A separate manifest could let the sound service read a custom source during its 
 
 Static control flow also shows what happens after a manifest parse error if the diagnostic call returns normally. The initializer still marks that catalog object as initialized. On a later call, the same object skips parsing even if the correct file has been restored. [Filesystem evidence](../evidence/a7c-200-catalog-recovery.txt) · [Control flow after a parse error](../evidence/a7c-200-catalog-init-result.txt)
 
+## Offline findings on the factory catalog and service startup
+
+**The two factory sound lists match byte for byte.** An offline comparison of the full `beeplist.txt` files from α7C (ILCE-7C) 2.00 and ZV-E10 2.03 found 5,239 bytes and 67 sound entries in each. Both files had SHA-256 `c43866bb9565d201187c1a21881240b6681d928527f799f2b63bd66609ef8cf7`. This extends the earlier comparison of 21 candidate IDs to the entire on-disk list. Whether the running α7C service can bind and select a custom sample remains open.
+
+**The α7C sound service logs `Created` only after catalog registration.** Static inspection of α7C 2.00 established the order on the normal path that constructs a non-null catalog. The service sets the sound category on an accessor, constructs the catalog, registers it on that same accessor, and only then can it print the service message `[ObjSystemSound][ObjSystemSound]Created`. The catalog's own `[SysSndData]Created` message can appear during construction, before registration. Both messages are conditional. Even if a module-ready line precedes the service's `Created` line, the module may already have missed registration. Whether the service naturally creates a new instance after the module is ready, and whether the module receives both operations, remain unverified.
+
+These findings summarize existing offline firmware analysis. The public checkout omits the firmware inputs. The project remains paused, with zero camera trials.
+
 ## When to resume research
 
 - **Handoff during shooting.** A trace or inspectable code from this firmware build would identify the receiver active during shooting, the file or bounded buffer it receives, the owner after the call returns and how the first full press selects that same resource. The next offline check could then focus on that handoff.
