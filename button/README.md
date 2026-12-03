@@ -1,11 +1,13 @@
-# 驻留按键观察器
+# Resident shutter-button observer
 
-`resident.c` 和 `resident.h` 保存研究中实际使用的 ARM C 源码。原厂输入对象由宿主提供。集成配置通过一个原子状态字记录 S2 按住、待处理和播放中三种状态。按住期间重复送达的按下事件不会再产生请求，已有请求或播放仍在进行时会丢弃新的按下沿。宿主还须负责输入对象的有效期、启用时的电平、播放完成和逻辑停用。
+**English** · [简体中文](README.zh-CN.md)
 
-在仓库根目录用 Python 3 和 Zig 0.13.0 核对编译结果。Zig 在 PATH 中时可省略最后一个参数。
+`resident.c` and `resident.h` contain the ARM C implementation used in the experiments. The host supplies the camera's input object. In the integration build, one atomic word tracks whether the shutter button is held fully down (S2), a request is pending, or playback is in progress. Repeated press events while S2 is held produce no additional request. A new full press is dropped while a request is pending or playing. The host manages the input object's lifetime, supplies the initial button state, reports playback completion, and disables the observer when needed.
+
+From the repository root, run the build check with Python 3 and Zig 0.13.0. If Zig is on your PATH, omit the last argument.
 
 ```text
 python -B button/check_arm.py /path/to/zig
 ```
 
-脚本在临时目录生成项目自己的三角波测试数据，编译集成配置，检查目标文件的 ELF 类型、ARM 标记以及完整样本。测试在桌面读取目标文件，结束后清理。此步骤覆盖按键核心的交叉编译。原厂符号的运行时解析、机身播放及拍摄后存卡仍需其他证据。
+The script generates the project's synthetic triangle wave in a temporary directory and cross-compiles the integration build. It checks that the result is a relocatable ARM ELF object and contains the complete test sample, then removes the temporary files. Runtime resolution of Sony's symbols, playback through the camera speaker, and saving a photo to the memory card still need separate evidence.

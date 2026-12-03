@@ -1,23 +1,25 @@
-# 原始证据索引
+# Offline evidence index
 
-这十份文本来自 Sony ILCE-7C 一代固件 2.00 的封存研究。各文件均逐字节复制自原仓库的 Git 对象，保留原文件名与 LF 换行。记录中的样本哈希可用于比对数据，本目录仅包含文本。各次离线测试的入口和桌面宿主提供的条件不同，至今尚无机身首次全按播放 Ciallo 的记录。
+**English** · [简体中文](README.zh-CN.md)
 
-| 记录 | 实际观察 | 适用边界 |
+These ten transcripts come from the archived study of firmware 2.00 for the first-generation Sony α7C (ILCE-7C). Each is a byte-for-byte copy of the original Git blob, including its LF line endings. The files contain text and sample digests. The experiments used different firmware entry points and different desktop stand-ins. None recorded Ciallo playing on a physical camera after the first full press.
+
+| Record | Observation | Limits |
 |---|---|---|
-| [Ciallo 样本及驱动范围](a7c-200-ciallo.txt) | 一次全按触发一次插件请求。模拟设备选中的 23,808 字节与编码样本的 SHA-256 相同。输入长 0.960 秒，参考解码补齐后为 0.961 秒。 | 桌面桥接提供虚拟文件、内存授予和设备完成信号。时长来自输入和参考解码，未测机身声响或延迟。 |
-| [首测 UI 与按键对照](a7c-200-first-ui.txt) | 对同一组 15 帧输入，精简版打开日志、写日志、提交 LUT 均为零；正常初始化注册一次，创建线程失败时注册零次。两种情况下，半按、全按、连续两按的原厂回调数均为 6、8、10。 | 该桌面宿主没有提供模式或音频服务，两版的播放启动均为零。 |
-| [模式控件读取](a7c-200-look-widget-binding.txt) | 控件父对象能读到静音开关值，但未初始化和确认单张都读到整数 0。在 Look 使用的三类父对象上，两种查询共六次均未交付。 | 这些接口不足以让首测 UI 仅凭 0 确认单张。未检查所有可能的宿主接口。 |
-| [两种机型的目录对应项](a7c-200-zve10-sound-catalog.txt) | ZV-E10 源码列出的 21 个候选编号在 A7C 原厂目录中均存在，且均为 APP 类型、文件名为字面值 None。 | 此项是静态比对，未测试运行时归属、可写范围或播放。 |
-| [目录行 0x12 的文件读取](a7c-200-candidate-source-chain.txt) | 应用音号 19 对应目录行 0x12。原始行没有打开样本；在内存清单中给该行指定文件名后，读到的 23,808 字节与样本哈希相符。换成等长数据时哈希随之变化。 | 桌面串接同版函数并提供内存文件视图。本项仅验证读取，未覆盖运行中资源绑定、设备提交或断电恢复。 |
-| [自拍客户端的请求内容](a7c-200-selftimer-payload.txt) | 已查定时器入口选择音号 14，消息按值保存音号、重复次数和间隔三个整数，事件管理这些参数的生命周期。 | 只覆盖这个拍摄客户端及其下游请求。该请求没有样本、文件名或缓冲区使用权。 |
-| [UI 播放请求与服务选源](a7c-200-sound-request-source.txt) | UI 消息经服务的 0x6005、0x6006 路径使用目录选择的资源编号。另查的内部 0x6003 序列读取三个整数。 | 静态控制流无法证明运行中的 0x12 已绑定自选音源，也未观测到这笔 UI 请求成功播放。 |
-| [登记后能否选中资源](a7c-200-native-sound-handoff.txt) | 在模拟授予下，接收端持有已登记的私有资源；对原厂目录 67 项各查两种方式，均未选中它。预先列入目录的另一组中，登记成功时模拟设备选中完整样本；拒绝时仍发出 START，设备启动为零。 | 预列对照从内部 0x6003 播放序列开始。该结果不能证实 Look UI 经 0x6005 后也能取得同一资源。 |
-| [清单解析失败后的初始化](a7c-200-catalog-init-result.txt) | 静态控制流显示，错误处理若正常返回，初始化器随后仍设置已初始化标志；再次进入时会跳过解析。 | 未验证缺文件是否触发同一分支，或错误消息交付、服务就绪、照片存储及冷启动结果。 |
-| [清单存储与断电恢复边界](a7c-200-catalog-recovery.txt) | 固件包配置将 `/tmp` 挂载在内部闪存，包内 `/mnt` 是空目录，挂载表中没有其来源。 | 包内信息不足以确定运行时 `/mnt` 的介质、写入权限和持久性。断电后是否重载、摄影与存卡能否恢复均未测。 |
+| [Ciallo sample and driver submission](a7c-200-ciallo.txt) | One full press triggered one plugin request. The SHA-256 of the 23,808 bytes selected by the emulated device matched the encoded sample. The input lasted 0.960 s, or 0.961 s after padding in the reference decoder. | The desktop bridge supplied a virtual file, a memory grant, and the device completion signal. Camera speaker output and latency remain unmeasured. |
+| [UI and shutter-button comparison](a7c-200-first-ui.txt) | With the same 15 input frames, the trimmed UI opened and wrote no logs and issued no LUT requests. It registered one listener on successful initialization and none when thread creation failed. In both cases the stock callback counts matched the baseline at 6 for a half press, 8 for a full press, and 10 for two rapid presses. | The desktop host supplied neither a mode provider nor an audio service. Both UI builds recorded zero playback starts. |
+| [Reading the mode widgets](a7c-200-look-widget-binding.txt) | A stock control's parent object delivered the silent-shutter setting. The drive-mode query returned integer zero both before initialization and after single-shot mode was confirmed. Neither query delivered a value on any of the three parent types used by Look (zero of six). | These interfaces give the trial UI no way to confirm single-shot mode from zero alone. Other host interfaces remain possible. |
+| [Sound catalog entries on both models](a7c-200-zve10-sound-catalog.txt) | All 21 candidate IDs listed in the ZV-E10 source exist in the A7C factory catalog. All are of type `APP` with the literal filename `None`. | This static comparison covers the catalog entries. Runtime ownership, write access, and playback remain untested. |
+| [Reading the file for catalog row 0x12](a7c-200-candidate-source-chain.txt) | Application sound ID 19 maps to row `0x12`. The factory row never opened the sample. After the desktop supplied a filename in an in-memory manifest, the reader returned 23,808 bytes with the sample's hash. Replacing the file with different data of the same length changed the hash. | The desktop connected the firmware functions and supplied the in-memory file view. This test covered file reading. Live resource binding, device submission, and recovery after power loss remain open. |
+| [Self-timer sound request](a7c-200-selftimer-payload.txt) | The self-timer entry point examined selected sound ID 14. The event owns three integers copied by value (sound ID, repeat count, and interval). | This client and its downstream request carried no sample, filename, or right to use a buffer. |
+| [UI playback request and source selection](a7c-200-sound-request-source.txt) | The UI message follows service paths `0x6005` and `0x6006` to use the resource ID selected by the catalog. A separate internal sequence, `0x6003`, reads three integers. | Static control flow leaves open whether row `0x12` is bound to a custom source in the running service. The study did not observe successful playback from this UI request. |
+| [Resource selection after registration](a7c-200-native-sound-handoff.txt) | With a simulated memory grant, the receiver retained the registered resource. Neither of two lookups selected it for any of the 67 factory rows. In a separate, preconfigured catalog, the emulated device selected the complete sample after successful registration. When registration was rejected, a START request was still sent and the device recorded zero starts. | The preconfigured case began at the internal `0x6003` sequence. Whether Look UI can select that resource through `0x6005` remains open. |
+| [Initialization after a manifest parse error](a7c-200-catalog-init-result.txt) | Static control flow shows that if error handling returns normally, the initializer still marks the catalog as initialized. Re-entry then skips parsing. | The missing-file branch, error message delivery, service readiness, photo storage, and cold-start behavior were not established. |
+| [Manifest storage and recovery after power loss](a7c-200-catalog-recovery.txt) | The firmware's mount configuration places `/tmp` on internal flash. The packaged root image contains an empty `/mnt` directory, and its mount table identifies no backing device for that path. | The runtime medium, write permissions, and persistence of `/mnt` remain unknown. Reload after power loss, recovery of normal shooting, and saving to the card have not been tested on a camera. |
 
-## 原始记录的 SHA-256
+## SHA-256 of the transcripts
 
-下列摘要针对整份文本文件。记录正文中的 SHA-256 分别对应样本、模块或固件，与本表的用途不同。可在本目录用 PowerShell 的 `Get-FileHash -Algorithm SHA256 *.txt` 逐项核对。
+The digests below cover each complete text file. Digests inside the transcripts identify samples, modules, or firmware used in individual experiments. Run `Get-FileHash -Algorithm SHA256 *.txt` in this directory with PowerShell to verify the transcripts.
 
 ```text
 38292de8d7fe3ee875deb9f1dec25d836bf36d6ba3fb3c499542fe757dba2595  a7c-200-ciallo.txt
